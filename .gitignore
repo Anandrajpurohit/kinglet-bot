@@ -1,0 +1,14 @@
+# Real credentials — never commit these.
+.env
+
+# Real family data — this is people's personal information (parent/family
+# phone numbers, names, check-in history). Never commit this to a repo,
+# especially a public one. See "Deploying" in README.md for how this file
+# survives (or doesn't) across deploys/restarts on a free host.
+data/parents.json
+
+# Throwaway files created by the test suite (auto-created and deleted by
+# each test, but ignored here in case a test is interrupted mid-run).
+data/test_*.json
+
+node_modules/

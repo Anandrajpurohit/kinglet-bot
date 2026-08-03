@@ -1,0 +1,46 @@
+# Render "Blueprint" — lets you deploy this whole service by connecting the
+# repo at dashboard.render.com/blueprints instead of clicking through every
+# setting by hand. Still requires you to fill in the real secret values
+# (WHATSAPP_TOKEN, etc.) in the Render dashboard after it's created — this
+# file intentionally does not (and cannot safely) contain those.
+#
+# IMPORTANT — read before relying on this in production: Render's free web
+# service plan has an EPHEMERAL filesystem. Every deploy, restart, or spin-
+# down-then-wake-up wipes data/parents.json completely — every registered
+# family would be silently lost. See the "Deploying to a real host" section
+# in README.md for what to do about this before trusting it with real
+# families (short version: add a paid persistent disk, or move to a real
+# database).
+services:
+  - type: web
+    name: kinglet-bot
+    runtime: node
+    plan: free
+    buildCommand: "echo 'zero npm dependencies — nothing to install'"
+    startCommand: "node index.js"
+    envVars:
+      - key: MOCK_MODE
+        value: "false"
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: GOOGLE_TTS_API_KEY
+        sync: false
+      - key: GOOGLE_STT_API_KEY
+        sync: false
+      - key: WHATSAPP_TEMPLATE_CHECKIN_HINDI
+        value: "kinglet_checkin_hi"
+      - key: WHATSAPP_TEMPLATE_CHECKIN_ENGLISH
+        value: "kinglet_checkin_en"
+      - key: WHATSAPP_TEMPLATE_ALERT
+        value: "kinglet_alert_en"
+      - key: SESSION_WINDOW_HOURS
+        value: "24"
+      - key: SILENCE_ESCALATION_MINUTES
+        value: "180"
+      - key: LOOP_INTERVAL_MS
+        value: "60000"
+    healthCheckPath: /health

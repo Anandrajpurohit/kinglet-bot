@@ -1,0 +1,20 @@
+{
+  "name": "kinglet-bot",
+  "version": "0.1.0",
+  "description": "Kinglet — WhatsApp daily check-in bot for elderly parents. Zero-dependency Node.js prototype.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "onboard": "node onboarding.js",
+    "test-scenario": "node test_scenario.js",
+    "test-freetext": "node test_freetext_and_report.js",
+    "test-voicenote": "node test_voicenote.js",
+    "test-incoming-voice": "node test_incoming_voice.js",
+    "test-session-window": "node test_session_window.js",
+    "test-auto-registration": "node test_auto_registration.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=16"
+  }
+}
